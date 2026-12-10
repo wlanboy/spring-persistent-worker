@@ -82,6 +82,18 @@ wiederverwendet werden. Dazu in `~/.testcontainers.properties`:
 testcontainers.reuse.enable=true
 ```
 
+Alternativ startet `spring-boot:run` RabbitMQ über Docker Compose, wenn das Profil `compose` aktiv ist:
+
+```bash
+./mvnw spring-boot:run -Pcompose
+```
+
+Spring Boot fährt dann den Dienst aus `compose.yaml` hoch, liest den gemappten Port aus und stoppt den
+Container beim Beenden der App. Die Queues liegen im Volume `rabbitmq-data` und bleiben über Neustarts
+erhalten. Die Ports sind zufällig, die Management-Oberfläche findet man mit `docker compose port rabbitmq 15672`
+(Login `guest`/`guest`). Ohne das Profil verbindet sich `spring-boot:run` wie bisher mit `localhost:5672`.
+Aufräumen mit `docker compose down -v`.
+
 `TaskHandoverTests` startet die App zweimal gegen denselben Container und prüft Übergabe, Wiederaufnahme ab
 Checkpoint und die Ablehnung einer doppelten Instanz-ID.
 

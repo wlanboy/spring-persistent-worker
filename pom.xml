@@ -109,4 +109,18 @@
 		</plugins>
 	</build>
 
+	<profiles>
+		<!-- ./mvnw spring-boot:run -Pcompose startet RabbitMQ aus compose.yaml mit -->
+		<profile>
+			<id>compose</id>
+			<dependencies>
+				<dependency>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-docker-compose</artifactId>
+					<optional>true</optional>
+				</dependency>
+			</dependencies>
+		</profile>
+	</profiles>
+
 </project>

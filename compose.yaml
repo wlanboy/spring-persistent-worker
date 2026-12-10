@@ -1,0 +1,14 @@
+# RabbitMQ für ./mvnw spring-boot:run -Pcompose. Spring Boot startet den Dienst beim Start der App, stoppt ihn
+# beim Beenden und liest den gemappten Port selbst aus. Das Volume hält die Queues über Neustarts.
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    ports:
+      - "5672"
+      - "15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
+volumes:
+  rabbitmq-data:

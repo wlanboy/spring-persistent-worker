@@ -20,6 +20,8 @@ public class TestcontainersConfiguration {
     @Bean
     @ServiceConnection
     RabbitMQContainer rabbitMQContainer() {
-        return new RabbitMQContainer(RABBITMQ_IMAGE).withReuse(true);
+        RabbitMQContainer container = new RabbitMQContainer(RABBITMQ_IMAGE);
+        container.withReuse(true);
+        return container;
     }
 }
